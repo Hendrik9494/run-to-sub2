@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ed">
+<title>Run to Sub 2 · Halbmarathon Coach</title>
+<style>
+:root{--bg:#fff1f6;--paper:#fffafd;--ink:#382630;--muted:#8b7180;--line:#f1dce6;--green:#c04479;--sage:#fde3ee;--orange:#e88bb2;--shadow:0 12px 35px #8e3d6412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px max(22px,calc((100vw - 1120px)/2));background:linear-gradient(125deg,#f9dce9 0%,#fceaf2 55%,#f6d5e5 100%);border-bottom:1px solid #f0cddd}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800}.pill{border:1px solid #e8b8ce;border-radius:30px;padding:6px 11px;font-size:12px;color:var(--green);background:#fff8fb}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:28px 0 10px;max-width:680px}header p{color:#795568;max-width:590px;margin:0}
+main{max-width:1120px;margin:26px auto;padding:0 22px 60px}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.wide{grid-column:1/-1}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800}.big{font-size:38px;letter-spacing:-.04em;font-weight:750;margin:3px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{padding:13px;background:#fff1f6;border-radius:12px}.stat b{display:block;font-size:20px}.progress{height:8px;background:#f3dce7;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+h2{font-size:20px;letter-spacing:-.025em;margin:4px 0 14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,#d34f8c,#b93676);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#fbe4ee;color:var(--green)}.btn:focus,input:focus,select:focus{outline:2px solid #e5a5c1;outline-offset:2px}
+.weeklist{display:grid;gap:9px}.session{border:1px solid var(--line);border-radius:13px;padding:12px;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center}.session.done{background:#fff0f6;border-color:#efc9db}.session input{width:18px;height:18px;accent-color:#c04479}.session strong{display:block}.tag{font-size:11px;color:var(--green);background:var(--sage);padding:4px 8px;border-radius:20px;white-space:nowrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:transparent;padding:8px 12px;border-radius:30px;cursor:pointer;color:var(--muted)}.tab.active{background:#c04479;border-color:#c04479;color:white}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}tr.current{background:#fff0f6}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.notice{background:#fff0f5;border:1px solid #f1cddd;border-radius:13px;padding:13px;color:#78465e;font-size:13px}.foot{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr}.session{grid-template-columns:22px 1fr}.session .tag{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">RUN TO SUB 2 · TRAINING CLUB</div><div class="pill">Dein persönlicher Laufplan</div></div>
+<h1>Stark an der Startlinie.<br>In deinem Tempo.</h1><p>Dein Weg zum Halbmarathon am 18. April 2027 – mit Trainingsübersicht, Wochenfortschritt und Platz für deine Tagesform.</p></header>
+<main>
+<div class="grid">
+<section class="card">
+<div class="eyebrow">Dein Wettkampfziel</div><div class="big" id="countdown">—</div><div class="muted">Tage bis zum Halbmarathon · 21,1 km</div>
+<div class="stats"><div class="stat"><span class="eyebrow">Zielzeit</span><b>1:59:xx</b></div><div class="stat"><span class="eyebrow">Zielpace</span><b>5:41</b><small class="muted">min/km</small></div><div class="stat"><span class="eyebrow">Erledigt</span><b id="doneCount">0/48</b></div></div>
+<div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText">Dein Fortschritt erscheint hier, sobald du Einheiten abh akst.</div>
+</section>
+<section class="card">
+<div class="eyebrow">Diese Woche</div><h2 id="weekTitle">Woche 1 · Wiedereinstieg</h2><p class="muted" id="weekFocus">Ruhig beginnen und Belastbarkeit aufbauen.</p>
+<div class="row"><span class="muted">Wochenfortschritt</span><strong id="weekPercent">0%</strong></div><div class="progress"><span id="weekBar"></span></div>
+<p class="muted" style="font-size:13px;margin-bottom:0">Plane Ruhetage bewusst ein. Freitag ist fest als Tennisabend eingeplant; zusätzliches Montagstennis findet im Zwei-Wochen-Rhythmus statt. Beide Einheiten zählen als Belastung, nicht als Regeneration.</p>
+</section>
+<section class="card wide">
+<div class="row"><div><div class="eyebrow">Dein Trainingsplan</div><h2>16 Wochen bis zum Start</h2></div><select id="weekSelect" aria-label="Trainingswoche" style="max-width:190px"></select></div>
+<div class="tabs" id="phaseTabs"><button class="tab active" data-phase="all">Alle Wochen</button><button class="tab" data-phase="base">Januar · Basis</button><button class="tab" data-phase="build">Februar · Aufbau</button><button class="tab" data-phase="specific">März · Tempo</button><button class="tab" data-phase="taper">April · Taper</button></div>
+<div id="sessions" class="weeklist"></div>
+</section>
+<section class="card">
+<div class="eyebrow">Dein Wochenrhythmus</div><h2>Training & Tennis</h2>
+<div class="weeklist">
+<div class="session"><span>Mo</span><div><strong>Tennis · alle 2 Wochen</strong><span class="muted">An Tennis-Montagen kein zusätzlicher Lauf.</span></div><span class="tag">Abends</span></div>
+<div class="session"><span>Di</span><div><strong>Lauf 1 · locker</strong><span class="muted">Ruhiger Grundlagenlauf.</span></div><span class="tag">Laufen</span></div>
+<div class="session"><span>Mi</span><div><strong>Reformer Pilates</strong><span class="muted">Kontrollierte Kraft und Stabilität.</span></div><span class="tag">Stabilität</span></div>
+<div class="session"><span>Do</span><div><strong>Lauf 2 · Qualität / locker</strong><span class="muted">Je nach Trainingswoche; nicht hart erzwingen.</span></div><span class="tag">Laufen</span></div>
+<div class="session"><span>Fr</span><div><strong>Tennis · jede Woche</strong><span class="muted">Zählt als intensive Belastung.</span></div><span class="tag">Abends</span></div>
+<div class="session"><span>Sa</span><div><strong>Ruhe / Spaziergang</strong><span class="muted">Optional kurzer Kraftblock, wenn erholt.</span></div><span class="tag">Erholung</span></div>
+<div class="session"><span>So</span><div><strong>Lauf 3 · langer Lauf</strong><span class="muted">Locker und im Gesprächstempo; bei Bedarf kürzen.</span></div><span class="tag">Laufen</span></div>
+</div>
+<p class="muted" style="font-size:12px;margin-bottom:0">In Wochen mit Montagstennis besonders auf die Erholung achten. Falls du dich am Dienstag noch müde fühlst, den lockeren Lauf verschieben oder auslassen – nicht nachholen.</p>
+</section>
+<section class="card">
+<div class="eyebrow">Trainingsnotiz</div><h2>Wie ging es dir?</h2>
+<label for="mood">Tagesform</label><select id="mood"><option>Gut und erholt</option><option>Etwas müde</option><option>Erschöpft</option><option>Beschwerden / Schmerzen</option></select>
+<label for="note">Notiz zur Einheit</label><textarea id="note" placeholder="z. B. locker gefühlt, Schlaf, Energie, Strecke …"></textarea>
+<button class="btn" id="saveNote" style="margin-top:10px">Notiz speichern</button><p id="noteStatus" class="muted" style="font-size:12px"></p>
+</section>
+<section class="card">
+<div class="eyebrow">Deine Leitplanken</div><h2>Stark bleiben</h2>
+<ul style="padding-left:19px;margin-bottom:0"><li>Lockere Läufe: Unterhaltung möglich.</li><li>Steigere nur, wenn du dich gut erholst.</li><li>2 kurze Kraft-/Beckenboden-Einheiten pro Woche.</li><li>Bei Druckgefühl, Urinverlust, Schmerzen oder Blutungen Belastung stoppen und fachlich abklären.</li></ul>
+</section>
+<section class="card wide">
+<div class="eyebrow">Deine Daten</div><h2>Plan anpassen</h2>
+<div class="formgrid"><div><label for="birth">Geburtsdatum des Babys</label><input id="birth" type="date" value="2026-07-07"></div><div><label for="start">Trainingsstart</label><input id="start" type="date" value="2027-01-04"></div><div><label for="race">Wettkampftag</label><input id="race" type="date" value="2027-04-18"></div><div><label for="runs">Läufe pro Woche</label><select id="runs"><option>3</option><option>4</option></select></div></div>
+<button class="btn secondary" id="saveSettings" style="margin-top:14px">Einstellungen speichern</button>
+<p class="foot">Deine Einträge bleiben lokal in diesem Browser gespeichert. Beim Löschen der Browserdaten können sie verloren gehen.</p>
+</section>
+</div>
+<div class="notice" style="margin-top:16px"><strong>Wichtiger Hinweis zum Wiedereinstieg nach der Geburt:</strong> Dieser Plan ist ein Trainingsentwurf, keine medizinische Freigabe. Vor dem Laufstart bitte die individuelle Lauf- und Beckenbodenbelastbarkeit mit Ärztin/Arzt oder Beckenboden-Physiotherapie abklären. Bei Urinverlust, Schwere-/Druckgefühl, Schmerzen, Blutungen oder zunehmenden Beschwerden nicht steigern. Die Belastungsstufen sind Vorschläge und dürfen wiederholt oder reduziert werden.</div>
+<p class="foot">RUN TO SUB 2 · Wochenrhythmus: Montag (14-tägig) Tennis, Dienstag Lauf, Mittwoch Pilates, Donnerstag Lauf, Freitag Tennis, Samstag Erholung, Sonntag langer Lauf. Ein persönlicher Trainingsbegleiter, kein Ersatz für medizinische oder sportwissenschaftliche Betreuung.</p>
+</main>
+<script>
+const plan=[
+["Januar · Wiedereinstieg","Lauf-Geh-Intervalle, nur bei beschwerdefreier Belastbarkeit.",["1 min laufen / 2 min gehen × 10","1 min laufen / 2 min gehen × 10","1 min laufen / 2 min gehen × 12"]],
+["Januar · Wiedereinstieg","Sanft verlängern, Pausen beibehalten.",["2 min laufen / 2 min gehen × 8","3 min laufen / 2 min gehen × 7","3 min laufen / 2 min gehen × 8"]],
+["Januar · Wiedereinstieg","Laufabschnitte verlängern, weiterhin locker.",["5 min laufen / 2 min gehen × 5","8 min laufen / 2 min gehen × 3","10 min laufen / 2 min gehen × 3"]],
+["Januar · Wiedereinstieg","Nur wenn gut vertragen: kurze durchgehende Läufe.",["20 min locker","25 min locker","30–35 min locker"]],
+["Februar · Basis","Drei lockere Einheiten, behutsam Umfang aufbauen.",["30 min locker","30 min locker","6 km locker"]],
+["Februar · Basis","Erster kurzer, kontrollierter Temporeiz.",["35 min locker","6 × 1 min zügig, dazwischen 2 min locker","7 km locker"]],
+["Februar · Basis","Ausdauer und Rhythmus entwickeln.",["35 min locker","4 × 3 min zügig, dazwischen 2 min locker","8 km locker"]],
+["Februar · Basis","Entlastungswoche und ruhige Kontinuität.",["40 min locker","20 min moderat","9–10 km locker"]],
+["März · Aufbau","Längere kontrollierte Belastungen.",["40 min locker","5 × 4 min zügig, dazwischen 2 min locker","11 km locker"]],
+["März · Aufbau","Tempoabschnitte ausbauen.",["45 min locker","3 × 8 min kontrolliert zügig","12 km locker"]],
+["März · Aufbau","Nur bei stabiler Erholung: längerer Temporeiz.",["45 min locker","5 × 1 km zügig, mit lockerer Trabpause","14 km locker"]],
+["März · Aufbau","Langer Lauf und kontrolliertes Tempo.",["40 min locker","Bis zu 25 min im angestrebten HM-Tempo, nur wenn passend","15–16 km locker"]],
+["April · Wettkampfvorbereitung","Letzter spezifischer Aufbau, kein Nachholen versäumter Läufe.",["45 min locker","3 × 2 km nahe HM-Zieltempo, nur wenn gut vorbereitet","Bis zu 16 km locker"]],
+["April · Wettkampfvorbereitung","Optionaler Peak – 18 km nur bei sehr guter Verträglichkeit.",["40 min locker","6 × 1 km zügig, kontrolliert","Bis zu 18 km locker oder kürzer"]],
+["April · Taper","Umfang reduzieren, Frische gewinnen.",["35 min locker","20 min nahe HM-Zieltempo, wenn beschwerdefrei","10–12 km locker"]],
+["April · Wettkampfwoche","Erholen, nichts mehr aufholen.",["30 min locker","20 min locker + 3 kurze Steigerungen","18. April: Halbmarathon – nur bei medizinischer Freigabe und guter Belastbarkeit"]]
+];
+const types=["Lauf","Lauf","Langer Lauf"];
+let state=JSON.parse(localStorage.getItem("runSub2")||'{"done":{},"notes":{},"settings":{}}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("runSub2",JSON.stringify(state))}
+function weekIndex(){let start=new Date(($("start").value||"2027-01-04")+"T12:00:00");let now=new Date();return Math.max(0,Math.min(15,Math.floor((now-start)/604800000)))}
+function render(){
+let total=48,done=Object.values(state.done).filter(Boolean).length;
+$("doneCount").textContent=done+"/"+total;$("progressBar").style.width=(done/total*100)+"%";$("progressText").textContent=done+" von "+total geplanten Einheiten abgehakt.";
+let race=new Date(($("race").value||"2027-04-18")+"T00:00:00");$("countdown").textContent=Math.max(0,Math.ceil((race-new Date())/86400000));
+let sel=+$("weekSelect").value||0;let p=plan[sel];$("weekTitle").textContent="Woche "+(sel+1)+" · "+p[0];$("weekFocus").textContent=p[1];
+let html="";p[2].forEach((s,i)=>{let key=sel+"-"+i,checked=!!state.done[key];html+=`<div class="session ${checked?"done":""}"><input type="checkbox" data-key="${key}" ${checked?"checked":""} aria-label="Einheit abhaken"><div><strong>${types[i]} ${i+1}</strong><span class="muted">${s}</span></div><span class="tag">${i===2?"Ausdauer":"Training"}</span></div>`});
+$("sessions").innerHTML=html;
+$("sessions").querySelectorAll("input").forEach(el=>el.addEventListener("change",()=>{state.done[el.dataset.key]=el.checked;save();render()}));
+let wc=p[2].filter((_,i)=>state.done[sel+"-"+i]).length;$("weekPercent").textContent=Math.round(wc/3*100)+"%";$("weekBar").style.width=(wc/3*100)+"%";
+}
+plan.forEach((p,i)=>{let o=document.createElement("option");o.value=i;o.textContent="Woche "+(i+1)+" · "+p[0].split(" · ")[0];$("weekSelect").append(o)});
+$("weekSelect").value=weekIndex();$("weekSelect").addEventListener("change",render);
+$("saveNote").onclick=()=>{state.notes[new Date().toISOString().slice(0,10)]={mood:$("mood").value,note:$("note").value};save();$("noteStatus").textContent="Gespeichert auf diesem Gerät."};
+$("saveSettings").onclick=()=>{state.settings={birth:$("birth").value,start:$("start").value,race:$("race").value,runs:$("runs").value};save();$("weekSelect").value=weekIndex();render();$("noteStatus").textContent="Einstellungen gespeichert."};
+if(state.settings){for(let k of ["birth","start","race","runs"])if(state.settings[k])$(k).value=state.settings[k]}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");let phase=b.dataset.phase;let opts=[...$("weekSelect").options];let range=phase==="base"?[0,3]:phase==="build"?[4,7]:phase==="specific"?[8,11]:phase==="taper"?[12,15]:[0,15];$("weekSelect").value=range[0];render();opts.forEach((o,i)=>o.hidden=i<range[0]||i>range[1])});
+render();
+</script>
+</body></html>
