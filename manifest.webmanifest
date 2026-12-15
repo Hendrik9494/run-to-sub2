@@ -1,0 +1,11 @@
+{
+  "name": "Run to Sub 2",
+  "short_name": "Run to Sub 2",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff1f6",
+  "theme_color": "#e83d91",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
